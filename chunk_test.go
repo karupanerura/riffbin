@@ -69,6 +69,24 @@ func TestFourCC(t *testing.T) {
 			t.Error("a NUL byte should be invalid")
 		}
 	})
+	t.Run("IsFiller", func(t *testing.T) {
+		t.Parallel()
+		for _, tt := range []struct {
+			ID   riffbin.FourCC
+			Want bool
+		}{
+			{riffbin.MustFourCC("JUNK"), true},
+			{riffbin.MustFourCC("PAD"), true}, // padded with a space
+			{riffbin.FourCC{'P', 'A', 'D', 0}, false},
+			{riffbin.MustFourCC("junk"), false},
+			{riffbin.MustFourCC("FLLR"), false},
+			{riffbin.MustFourCC("data"), false},
+		} {
+			if got := tt.ID.IsFiller(); got != tt.Want {
+				t.Errorf("%q.IsFiller() = %t, want %t", tt.ID, got, tt.Want)
+			}
+		}
+	})
 	t.Run("MustFourCCPanics", func(t *testing.T) {
 		t.Parallel()
 		defer func() {
