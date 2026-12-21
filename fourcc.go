@@ -32,6 +32,12 @@ func (f FourCC) Valid() bool {
 	return true
 }
 
+// IsFiller reports whether f is a RIFF filler chunk ID ("JUNK" or "PAD ").
+// It does not include form-specific IDs such as "FLLR".
+func (f FourCC) IsFiller() bool {
+	return f == FourCC{'J', 'U', 'N', 'K'} || f == FourCC{'P', 'A', 'D', ' '}
+}
+
 // ParseFourCC converts s to a FourCC, padding it on the right with spaces.
 // It reports an error when s is longer than four bytes or is not printable ASCII.
 func ParseFourCC(s string) (FourCC, error) {

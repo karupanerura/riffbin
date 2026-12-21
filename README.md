@@ -31,6 +31,9 @@ Chunk IDs and group types are `FourCC` values — four printable ASCII bytes, pa
 on the right with spaces. Use a literal (`[4]byte{'f', 'm', 't', ' '}`) or
 `riffbin.MustFourCC("fmt")`.
 
+Use `chunk.ChunkID().IsFiller()` to recognize RIFF filler chunks (`JUNK` and
+`PAD `). The reader keeps these chunks; callers decide whether to skip them.
+
 ## Word alignment
 
 A chunk whose body has an odd length is followed by a single `0x00` pad byte. The pad
